@@ -1,43 +1,71 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}Product index{% endblock %}
+{% block title %}Gestion Produits{% endblock %}
 
-{% block body %}
-    <h1>Product index</h1>
+{% block admin_content %}
+
+<div class="admin-card">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+        <h1>Produits</h1>
+        <a href="{{ path('app_product_new') }}" class="btn-dark">+ Ajouter</a>
+    </div>
 
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Price</th>
-                <th>Stock</th>
                 <th>Image</th>
-                <th>actions</th>
+                <th>Nom</th>
+                <th>Prix</th>
+                <th>Stock</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
         {% for product in products %}
             <tr>
-                <td>{{ product.id }}</td>
-                <td>{{ product.name }}</td>
-                <td>{{ product.description }}</td>
-                <td>{{ product.price }}</td>
-                <td>{{ product.stock }}</td>
-                <td>{{ product.image }}</td>
-                <td>
-                    <a href="{{ path('app_product_show', {'id': product.id}) }}">show</a>
-                    <a href="{{ path('app_product_edit', {'id': product.id}) }}">edit</a>
+                <td width="80">
+                    {% if product.image %}
+                        <img src="{{ asset('uploads/products/' ~ product.image) }}" width="60" style="border-radius:8px;">
+                    {% endif %}
                 </td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.price }} TND</td>
+                <td>{{ product.stock }}</td>
+            <td>
+
+    <div style="display:flex; gap:10px; align-items:center;">
+
+        <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn-edit">
+            Modifier
+        </a>
+
+        <form method="post"
+              action="{{ path('app_product_delete', {'id': product.id}) }}"
+              onsubmit="return confirm('Voulez-vous supprimer ce produit ?');"
+              style="margin:0;">
+
+            <input type="hidden" name="_token"
+                   value="{{ csrf_token('delete' ~ product.id) }}">
+
+            <button class="btn-delete" type="submit">
+                Supprimer
+            </button>
+
+        </form>
+
+    </div>
+
+</td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="7">no records found</td>
+                <td colspan="5">Aucun produit</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_product_new') }}">Create new</a>
+</div>
+
 {% endblock %}

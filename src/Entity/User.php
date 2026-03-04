@@ -4,10 +4,12 @@ namespace App\Entity;
 
 use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
+#[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -23,6 +25,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column]
     private ?string $password = null;
+
+    #[ORM\Column]
+    private bool $isVerified = false;
 
     // ========= ID =========
 
@@ -44,7 +49,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    // ========= SECURITY =========
+    // ========= USER IDENTIFIER =========
 
     public function getUserIdentifier(): string
     {
@@ -53,16 +58,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     // ========= ROLES =========
 
-   public function getRoles(): array
-{
-    $roles = $this->roles;
+    public function getRoles(): array
+    {
+        $roles = $this->roles;
 
-    if (!in_array('ROLE_USER', $roles)) {
-        $roles[] = 'ROLE_USER';
+        if (!in_array('ROLE_USER', $roles)) {
+            $roles[] = 'ROLE_USER';
+        }
+
+        return array_unique($roles);
     }
-
-    return array_unique($roles);
-}
 
     public function setRoles(array $roles): static
     {
@@ -83,10 +88,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    // ========= VERIFICATION =========
+
+    public function isVerified(): bool
+    {
+        return $this->isVerified;
+    }
+
+    public function setIsVerified(bool $isVerified): static
+    {
+        $this->isVerified = $isVerified;
+        return $this;
+    }
+
     // ========= SECURITY CLEAN =========
 
     public function eraseCredentials(): void
     {
-        // If you store temporary sensitive data, clear it here
+        // Clear temporary sensitive data if needed
     }
 }

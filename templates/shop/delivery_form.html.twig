@@ -1,0 +1,114 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<div class="cart-container">
+
+<h2 class="cart-title">📦 Livraison à domicile</h2>
+
+<div class="delivery-box">
+
+<form>
+
+<input type="text" placeholder="Nom complet" class="form-input">
+
+<input type="text" placeholder="Adresse" class="form-input">
+
+<input type="text" placeholder="Ville" class="form-input">
+
+<input type="text" placeholder="Téléphone" class="form-input">
+
+<button class="confirm-btn">
+✅ Confirmer livraison
+</button>
+
+</form>
+
+</div>
+
+<!-- Retour méthode paiement -->
+<div style="text-align:center;margin-top:30px">
+
+<a href="{{ path('app_order') }}" class="back-link">
+⬅ Retour méthode paiement
+</a>
+
+</div>
+
+</div>
+
+<style>
+
+/* Container style comme cart page */
+.cart-container{
+    max-width:900px;
+    margin:80px auto;
+    padding:30px;
+    background:white;
+    border-radius:18px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.08);
+}
+
+/* Title */
+.cart-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+/* Form inputs */
+.form-input{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:15px;
+}
+
+/* Small order button */
+.order-btn-small{
+    width:100%;
+    padding:14px;
+    background:linear-gradient(135deg,#000,#333);
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+.confirm-btn{
+    width:auto;
+    min-width:180px;
+    padding:12px 28px;
+    background:linear-gradient(135deg,#000,#333);
+    color:white;
+    border:none;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    display:block;
+    margin:25px auto 0 auto;
+    text-align:center;
+    transition:0.3s;
+}
+
+.confirm-btn:hover{
+    transform:translateY(-2px);
+}
+
+.order-btn-small:hover{
+    transform:translateY(-2px);
+}
+
+/* Back link */
+.back-link{
+    color:#0066ff;
+    text-decoration:none;
+    font-weight:500;
+}
+
+</style>
+
+{% endblock %}

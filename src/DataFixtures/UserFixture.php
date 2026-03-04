@@ -9,7 +9,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class UserFixture extends Fixture
 {
-    private $passwordHasher;
+    private UserPasswordHasherInterface $passwordHasher;
 
     public function __construct(UserPasswordHasherInterface $passwordHasher)
     {
@@ -22,13 +22,15 @@ class UserFixture extends Fixture
 
         $user->setEmail("admin@sportshop.com");
 
-        $password = $this->passwordHasher->hashPassword(
+        // Hash password properly
+        $hashedPassword = $this->passwordHasher->hashPassword(
             $user,
             "admin123"
         );
 
-        $user->setPassword($password);
+        $user->setPassword($hashedPassword);
 
+        // Admin role
         $user->setRoles(["ROLE_ADMIN"]);
 
         $manager->persist($user);

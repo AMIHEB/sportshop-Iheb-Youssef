@@ -1,38 +1,149 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
-
 {% block body %}
-    <form method="post">
-        {% if error %}
-            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-        {% endif %}
 
-        {% if app.user %}
-            <div class="mb-3">
-                You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
-            </div>
-        {% endif %}
+<style>
 
-        <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-        <label for="username">Yes</label>
-        <input type="text" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="username" required autofocus>
-        <label for="password">Password</label>
-        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
-        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+/* ===== LOGIN WRAPPER ===== */
 
-        {#
-            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
-            See https://symfony.com/doc/current/security/remember_me.html
+.login-wrapper{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#eef2ff,#f8fafc);
+}
 
-            <div class="checkbox mb-3">
-                <input type="checkbox" name="_remember_me" id="_remember_me">
-                <label for="_remember_me">Remember me</label>
-            </div>
-        #}
+/* ===== LOGIN CARD ===== */
 
-        <button class="btn btn-lg btn-primary" type="submit">
-            Sign in
-        </button>
-    </form>
+.login-card{
+    width:100%;
+    max-width:420px;
+    background:white;
+    padding:40px;
+    border-radius:24px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.login-card:hover{
+    transform:translateY(-5px);
+}
+
+/* Title */
+
+.login-card h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-weight:700;
+}
+
+/* Labels */
+
+.login-card label{
+    font-weight:600;
+    color:#333;
+}
+
+/* Inputs */
+
+.login-card input{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+    margin-top:8px;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.login-card input:focus{
+    outline:none;
+    border-color:#4f46e5;
+    box-shadow:0 0 0 3px rgba(79,70,229,0.15);
+}
+
+/* Button */
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:14px;
+    font-weight:600;
+    margin-top:25px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:16px;
+}
+
+.login-btn:hover{
+    background:#222;
+    transform:scale(1.02);
+}
+
+/* Error Alert */
+
+.alert{
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+</style>
+
+<div class="login-wrapper">
+
+<div class="login-card">
+
+<h2>Login</h2>
+
+<form method="post">
+
+{% if error %}
+    <div class="alert">
+        {{ error.messageKey|trans(error.messageData, 'security') }}
+    </div>
+{% endif %}
+
+<div class="mb-3">
+    <label>Email</label>
+    <input type="email"
+           name="_username"
+           value="{{ last_username }}"
+           required>
+</div>
+
+<div class="mb-3">
+    <label>Password</label>
+    <input type="password"
+           name="_password"
+           required>
+</div>
+
+<input type="hidden"
+       name="_csrf_token"
+       value="{{ csrf_token('authenticate') }}">
+
+<button class="login-btn">
+Login
+</button>
+<div style="text-align:center;margin-top:20px;">
+    <p>
+        Pas encore de compte ?
+        <a href="{{ path('app_register') }}" style="font-weight:600;color:black;">
+            S'inscrire
+        </a>
+    </p>
+</div>
+</form>
+
+</div>
+
+</div>
+
 {% endblock %}

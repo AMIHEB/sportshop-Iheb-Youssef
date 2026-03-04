@@ -1,11 +1,102 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Product{% endblock %}
+{% block title %}Ajouter Produit{% endblock %}
+
+{% block stylesheets %}
+<style>
+
+body{
+    background:#f4f6f9;
+    font-family:'Segoe UI', sans-serif;
+}
+
+.form-container{
+    max-width:700px;
+    margin:80px auto;
+}
+
+.form-card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.05);
+}
+
+.form-card h1{
+    font-weight:700;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.form-card label{
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select{
+    border-radius:10px !important;
+    padding:10px;
+    border:1px solid #ddd;
+    margin-bottom:15px;
+}
+
+.form-card input:focus,
+.form-card textarea:focus,
+.form-card select:focus{
+    border-color:black;
+    box-shadow:none;
+}
+
+.btn-save{
+    width:100%;
+    background:black;
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-save:hover{
+    background:#333;
+}
+
+.back-link{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    text-decoration:none;
+    color:#555;
+    font-weight:500;
+}
+
+.back-link:hover{
+    color:black;
+}
+
+</style>
+{% endblock %}
 
 {% block body %}
-    <h1>Create new Product</h1>
 
-    {{ include('product/_form.html.twig') }}
+<div class="form-container">
+    <div class="form-card">
 
-    <a href="{{ path('app_product_index') }}">back to list</a>
+        <h1>Ajouter un Produit</h1>
+
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button class="btn-save">Enregistrer</button>
+        {{ form_end(form) }}
+
+        <a href="{{ path('app_product_index') }}" class="back-link">
+            ← Retour à la liste
+        </a>
+
+    </div>
+</div>
+
 {% endblock %}

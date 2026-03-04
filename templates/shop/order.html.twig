@@ -1,0 +1,114 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<style>
+
+.shop-container{
+    max-width:900px;
+    margin:60px auto;
+    text-align:center;
+    font-family:Segoe UI, sans-serif;
+}
+
+/* Cards Grid */
+.payment-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    margin-top:40px;
+}
+
+/* Card Style */
+.product-card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-8px);
+}
+
+/* Title */
+h2{
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+/* Button Primary */
+.primary-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 30px;
+    background:black;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.primary-btn:hover{
+    background:#333;
+}
+
+/* Back Button */
+.back-btn{
+    display:inline-block;
+    margin-top:40px;
+    padding:12px 25px;
+    background:#eee;
+    color:black;
+    border-radius:25px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#ddd;
+}
+
+</style>
+
+<div class="shop-container">
+
+<h2>Choisir méthode paiement</h2>
+
+<div class="payment-grid">
+
+<div class="product-card">
+
+<h3>💳 Carte bancaire</h3>
+
+<a href="{{ path('app_payment_card') }}" class="primary-btn">
+Choisir
+</a>
+
+</div>
+
+<div class="product-card">
+
+<h3>📦 Livraison</h3>
+
+<a href="{{ path('app_delivery_form') }}" class="primary-btn">
+Choisir
+</a>
+
+</div>
+
+</div>
+
+<div>
+
+<a href="{{ path('app_cart') }}" class="back-btn">
+⬅ Retour mon panier
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

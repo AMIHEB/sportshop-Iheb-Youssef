@@ -1,0 +1,123 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+<style>
+/* Bouton Modifier */
+.btn-edit{
+    background:#ff7a00;
+    color:white;
+    padding:8px 15px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+    display:inline-block;
+}
+
+.btn-edit:hover{
+    background:#e66e00;
+    color:white;
+}
+
+/* Bouton Supprimer */
+.btn-delete{
+    background:#dc3545;
+    color:white;
+    padding:8px 15px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+    display:inline-block;
+}
+
+.btn-delete:hover{
+    background:#bb2d3b;
+    color:white;
+}
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#f4f6f9;
+}
+
+.admin-wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:#111;
+    color:white;
+    padding:30px 20px;
+}
+
+.sidebar h2{
+    font-size:22px;
+    margin-bottom:40px;
+}
+
+.sidebar a{
+    display:block;
+    color:#ccc;
+    text-decoration:none;
+    padding:10px 0;
+    margin-bottom:10px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    color:white;
+    padding-left:8px;
+}
+
+/* CONTENT */
+.admin-content{
+    flex:1;
+    padding:40px;
+}
+
+/* CARD */
+.admin-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.05);
+}
+
+.btn-dark{
+    background:black;
+    color:white;
+    padding:10px 20px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-dark:hover{
+    background:#333;
+    color:white;
+}
+
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="admin-wrapper">
+
+    <div class="sidebar">
+        <h2>SportShop Admin</h2>
+
+        <a href="{{ path('app_product_index') }}">Produits</a>
+        <a href="{{ path('app_users') }}">Utilisateurs</a>
+    </div>
+
+    <div class="admin-content">
+        {% block admin_content %}{% endblock %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<div class="shop-container">
+
+<h2 style="text-align:center">🛒 Mon Panier</h2>
+
+{% set cart = app.session.get('cart', []) %}
+{% set total = 0 %}
+
+<div class="cart-card">
+
+{% if cart is empty %}
+
+<p class="empty-cart">Panier vide</p>
+
+{% else %}
+
+<table class="cart-table">
+
+<thead>
+<tr>
+<th>Produit</th>
+<th>Prix</th>
+<th>Quantité</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for item in cart %}
+
+{% set lineTotal = item.product.price * item.quantity %}
+{% set total = total + lineTotal %}
+
+<tr>
+
+<td>{{ item.product.name }}</td>
+<td>{{ item.product.price }} TND</td>
+<td>{{ item.quantity }}</td>
+
+<td class="line-total">
+{{ lineTotal }} TND
+</td>
+
+<td>
+<a href="{{ path('cart_remove',{id:item.product.id}) }}"
+class="delete-btn">
+Supprimer
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+<h3 class="cart-total">
+Total : {{ total }} TND
+</h3>
+
+<!-- Buttons inside card footer -->
+<div class="cart-footer">
+
+<a href="{{ path('app_shop') }}" class="back-btn">
+⬅ Retour Boutique
+</a>
+
+<a href="{{ path('app_order') }}" class="primary-btn">
+✅ Valider commande
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<style>
+
+/* Card panier */
+.cart-card{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.08);
+}
+
+/* Table */
+.cart-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.cart-table th{
+    background:#f8f9fb;
+    padding:14px;
+}
+
+.cart-table td{
+    padding:14px;
+    border-bottom:1px solid #eee;
+}
+
+/* Total */
+.cart-total{
+    text-align:center;
+    margin-top:30px;
+    color:#28a745;
+}
+
+/* Footer buttons */
+.cart-footer{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:35px;
+}
+
+/* Buttons */
+.primary-btn{
+    padding:12px 28px;
+    background:black;
+    color:white;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.back-btn{
+    padding:12px 28px;
+    background:#0066ff;
+    color:white;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.delete-btn{
+    color:red;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.empty-cart{
+    text-align:center;
+    color:gray;
+    font-size:18px;
+}
+
+</style>
+
+{% endblock %}

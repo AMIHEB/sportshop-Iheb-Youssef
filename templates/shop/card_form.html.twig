@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<div class="cart-container">
+
+<h2 class="cart-title">💳 Paiement Carte Bancaire</h2>
+
+<div class="delivery-box">
+
+<form>
+
+<input type="text" placeholder="Nom sur carte" class="form-input">
+
+<input type="text" placeholder="Numéro carte" class="form-input">
+
+<input type="text" placeholder="CVV" class="form-input">
+
+<!-- Payer -->
+<button class="confirm-btn">
+💳 Payer maintenant
+</button>
+
+</form>
+
+<!-- Bouton retour DANS la card -->
+<div style="text-align:center;margin-top:25px">
+
+<a href="{{ path('app_order') }}" class="back-link">
+⬅ Retour méthode paiement
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+/* Container */
+.cart-container{
+    max-width:900px;
+    margin:80px auto;
+    padding:30px;
+    background:white;
+    border-radius:18px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.08);
+}
+.confirm-btn{
+    width:auto;
+    min-width:180px;
+    padding:10px 25px;
+    font-size:14px;
+    border-radius:30px;
+    display:block;
+    margin:25px auto 0 auto;
+    background:linear-gradient(135deg,#000,#333);
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+    text-align:center;
+}
+
+.confirm-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* Title */
+.cart-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+/* Inputs */
+.form-input{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:15px;
+}
+
+/* Button payer */
+.order-btn-small{
+    width:100%;
+    padding:14px;
+    background:linear-gradient(135deg,#000,#333);
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.order-btn-small:hover{
+    transform:translateY(-2px);
+}
+
+/* Back link */
+.back-link{
+    color:#0066ff;
+    text-decoration:none;
+    font-weight:500;
+}
+
+</style>
+
+{% endblock %}
